@@ -65,9 +65,8 @@ class GateModelTaskResult(BraketSchemaBase):
             Default is `None`.
         outputs (list[dict[str, OutputValue]]): Per-shot values of OpenQASM 3
             ``output``-declared variables. Each element is one shot, mapping each
-            output variable name to its value (a scalar, or a homogeneous list for
-            registers). An undefined value is represented by ``None``. Default is
-            `None`.
+            output variable name to its value. An undefined value is represented by
+            ``None``. Default is `None`.
         taskMetadata (TaskMetadata): The task metadata
         additionalMetadata (AdditionalMetadata): Additional metadata of the task
     """
