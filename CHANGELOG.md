@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33.1 (2026-12-03)
+
+### Bug Fixes and Other Changes
+
+ * update docstring for output
+
 ## v1.33.0.post0 (2026-11-19)
 
 ### Documentation Changes
