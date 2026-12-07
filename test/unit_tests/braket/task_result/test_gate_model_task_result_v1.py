@@ -166,6 +166,19 @@ def test_measurements_coerced_like_conint(
     assert all(type(bit) is int for row in result.measurements for bit in row)
 
 
+def test_measurements_schema():
+    assert GateModelTaskResult.schema()["properties"]["measurements"] == {
+        "title": "Measurements",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "integer", "minimum": 0, "maximum": 1},
+        },
+    }
+
+
 @pytest.mark.parametrize("measurement_probabilities", [({"hello": 0.5}), ({"01": 2})])
 @pytest.mark.xfail(raises=ValidationError)
 def test_incorrect_measurement_probabilities(
