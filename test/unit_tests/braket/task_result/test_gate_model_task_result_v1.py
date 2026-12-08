@@ -76,6 +76,7 @@ def test_correct_result_measurements(
         additionalMetadata=additional_metadata_gate_model,
     )
     assert result.measurements == measurements
+    assert result.measurements is not measurements
     assert result.measuredQubits == measured_qubits
     assert result.taskMetadata == task_metadata
     assert result.additionalMetadata == additional_metadata_gate_model
@@ -126,20 +127,56 @@ def test_incorrect_measured_qubits(measured_qubits, task_metadata, additional_me
     )
 
 
-@pytest.mark.parametrize("measurements", [([]), ([[]]), ([[-1]]), ([[2]])])
-@pytest.mark.xfail(raises=ValidationError)
+@pytest.mark.parametrize(
+    "measurements, loc",
+    [
+        ([], ("measurements",)),
+        ([[]], ("measurements", 0)),
+        ([[-1]], ("measurements", 0, 0)),
+        ([[0, 1], [0, 2]], ("measurements", 1, 1)),
+    ],
+)
 def test_incorrect_measurements(
     measurements,
+    loc,
     measured_qubits,
     task_metadata,
     additional_metadata_gate_model,
 ):
-    GateModelTaskResult(
-        measurements=measurements,
+    with pytest.raises(ValidationError) as exc:
+        GateModelTaskResult(
+            measurements=measurements,
+            measuredQubits=measured_qubits,
+            taskMetadata=task_metadata,
+            additionalMetadata=additional_metadata_gate_model,
+        )
+    assert exc.value.errors()[0]["loc"] == loc
+
+
+def test_measurements_coerced_like_conint(
+    measured_qubits, task_metadata, additional_metadata_gate_model
+):
+    result = GateModelTaskResult(
+        measurements=[[True, 0], [1.0, 0]],
         measuredQubits=measured_qubits,
         taskMetadata=task_metadata,
         additionalMetadata=additional_metadata_gate_model,
     )
+    assert result.measurements == [[1, 0], [1, 0]]
+    assert all(type(bit) is int for row in result.measurements for bit in row)
+
+
+def test_measurements_schema():
+    assert GateModelTaskResult.schema()["properties"]["measurements"] == {
+        "title": "Measurements",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "integer", "minimum": 0, "maximum": 1},
+        },
+    }
 
 
 @pytest.mark.parametrize("measurement_probabilities", [({"hello": 0.5}), ({"01": 2})])
