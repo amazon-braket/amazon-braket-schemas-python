@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33.2 (2026-12-09)
+
+### Bug Fixes and Other Changes
+
+ * fast-path 0/1 measurement validation in task results
+
 ## v1.33.1 (2026-12-03)
 
 ### Bug Fixes and Other Changes
