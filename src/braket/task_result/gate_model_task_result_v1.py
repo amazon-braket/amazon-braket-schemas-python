@@ -19,6 +19,7 @@ from pydantic.v1 import BaseModel, Field, StrictBool, confloat, conint, conlist,
 from braket.ir.jaqcd.program_v1 import Results
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 from braket.task_result.additional_metadata import AdditionalMetadata
+from braket.task_result.bit_measurements import BitMeasurements
 from braket.task_result.task_metadata_v1 import TaskMetadata
 
 StrictInt = conint(strict=True)
@@ -65,9 +66,8 @@ class GateModelTaskResult(BraketSchemaBase):
             Default is `None`.
         outputs (list[dict[str, OutputValue]]): Per-shot values of OpenQASM 3
             ``output``-declared variables. Each element is one shot, mapping each
-            output variable name to its value (a scalar, or a homogeneous list for
-            registers). An undefined value is represented by ``None``. Default is
-            `None`.
+            output variable name to its value. An undefined value is represented by
+            ``None``. Default is `None`.
         taskMetadata (TaskMetadata): The task metadata
         additionalMetadata (AdditionalMetadata): Additional metadata of the task
     """
@@ -80,7 +80,7 @@ class GateModelTaskResult(BraketSchemaBase):
         default=_GATE_MODEL_TASK_RESULT_HEADER, const=_GATE_MODEL_TASK_RESULT_HEADER
     )
     # fmt: off
-    measurements: conlist(conlist(conint(ge=0, le=1), min_items=1), min_items=1) | None
+    measurements: BitMeasurements | None
     # fmt: on
     measurementProbabilities: (
         dict[constr(regex="^[01]+$", min_length=1), confloat(ge=0, le=1)] | None
