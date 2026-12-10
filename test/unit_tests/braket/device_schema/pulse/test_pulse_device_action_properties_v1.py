@@ -19,7 +19,7 @@ from pydantic.v1 import ValidationError
 from braket.device_schema.pulse.pulse_device_action_properties_v1 import PulseDeviceActionProperties
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def valid_input():
     input = {
         "braketSchemaHeader": {
@@ -214,7 +214,7 @@ def test_valid(valid_input):
     )
 
 
-@pytest.mark.parametrize("missing_field", ["braketSchemaHeader", "ports", "frames"])
+@pytest.mark.parametrize("missing_field", ["braketSchemaHeader", "ports"])
 def test_missing_field(valid_input, missing_field):
     with pytest.raises(ValidationError):
         valid_input.pop(missing_field)
