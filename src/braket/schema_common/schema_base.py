@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 from pydantic.v1 import BaseModel
@@ -64,11 +65,17 @@ class BraketSchemaBase(BaseModel):
             BraketSchemaBase: The schema object. This can also be an
             instance of a subclass of BraketSchemaBase.
         """
-        schema = BraketSchemaBase.parse_raw(json_str)
+        try:
+            obj = json.loads(json_str)
+        except (ValueError, TypeError):
+            return BraketSchemaBase.parse_raw(json_str)
+        schema = BraketSchemaBase.parse_obj(obj)
         module = BraketSchemaBase.import_schema_module(schema)
         name = schema.braketSchemaHeader.name
         schema_class = BraketSchemaBase.get_schema_class(module, name)
-        return schema_class.parse_raw(json_str)
+        if schema_class.__config__.json_loads is not BraketSchemaBase.__config__.json_loads:
+            return schema_class.parse_raw(json_str)
+        return schema_class.parse_obj(obj)
 
     @staticmethod
     def get_schema_class(module, name):
