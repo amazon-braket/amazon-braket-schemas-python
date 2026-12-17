@@ -16,6 +16,7 @@ from pydantic.v1 import BaseModel, Field, confloat, conint, conlist, constr
 
 from braket.schema_common.schema_base import BraketSchemaBase
 from braket.schema_common.schema_header import BraketSchemaHeader
+from braket.task_result.bit_measurements import BitMeasurements
 
 
 class ProgramSetExecutableResultMetadata(BaseModel):
@@ -46,7 +47,7 @@ class ProgramSetExecutableResult(BraketSchemaBase):
     )
 
     inputsIndex: int
-    measurements: conlist(conlist(conint(ge=0, le=1), min_items=1), min_items=1) | None
+    measurements: BitMeasurements | None
     measurementProbabilities: (
         dict[constr(regex="^[01]+$", min_length=1), confloat(ge=0, le=1)] | None
     )
