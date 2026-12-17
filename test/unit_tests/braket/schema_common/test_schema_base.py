@@ -14,6 +14,8 @@
 import pytest
 from pydantic.v1 import ValidationError
 
+from braket.device_schema.error_mitigation import Debias, ErrorMitigationProperties
+from braket.device_schema.ionq.ionq_provider_properties_v1 import IonqProviderProperties
 from braket.schema_common import BraketSchemaBase, BraketSchemaHeader
 from braket.task_result.task_metadata_v1 import TaskMetadata
 
@@ -62,6 +64,24 @@ def test_parse_raw_schema():
     )
     assert schema == BraketSchemaBase.parse_raw_schema(schema.json())
     assert isinstance(schema, TaskMetadata)
+
+
+def test_parse_raw_schema_invalid_json():
+    with pytest.raises(ValidationError):
+        BraketSchemaBase.parse_raw_schema("{not json")
+
+
+def test_parse_raw_schema_custom_json_loads():
+    schema = IonqProviderProperties(
+        braketSchemaHeader={
+            "name": "braket.device_schema.ionq.ionq_provider_properties",
+            "version": "1",
+        },
+        fidelity={"1Q": {"mean": 0.99}},
+        timing={"T1": 1.0},
+        errorMitigation={Debias: ErrorMitigationProperties(minimumShots=2500)},
+    )
+    assert BraketSchemaBase.parse_raw_schema(schema.json()) == schema
 
 
 def test_get_schema_class():
