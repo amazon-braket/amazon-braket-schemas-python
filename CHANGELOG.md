@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33.3 (2026-12-21)
+
+### Bug Fixes and Other Changes
+
+ * decode JSON once in parse_raw_schema
+
 ## v1.33.2 (2026-12-09)
 
 ### Bug Fixes and Other Changes
