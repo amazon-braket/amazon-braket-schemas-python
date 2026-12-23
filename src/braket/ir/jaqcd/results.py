@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from braket.ir.gate_model_shared.results import (  # noqa: F401
+from braket.ir.gate_model_shared.results import (  # ruff: ignore[unused-import]
     AdjointGradient,
     Amplitude,
     DensityMatrix,

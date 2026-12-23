@@ -11,10 +11,10 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from braket.device_schema.error_mitigation.debias import Debias  # noqa: F401
-from braket.device_schema.error_mitigation.error_mitigation_properties import (  # noqa: F401
+from braket.device_schema.error_mitigation.debias import Debias  # ruff: ignore[unused-import]
+from braket.device_schema.error_mitigation.error_mitigation_properties import (  # ruff: ignore[unused-import]
     ErrorMitigationProperties,
 )
-from braket.device_schema.error_mitigation.error_mitigation_scheme import (  # noqa: F401
+from braket.device_schema.error_mitigation.error_mitigation_scheme import (  # ruff: ignore[unused-import]
     ErrorMitigationScheme,
 )

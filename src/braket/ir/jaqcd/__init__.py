@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from braket.ir.jaqcd.instructions import (  # noqa: F401
+from braket.ir.jaqcd.instructions import (  # ruff: ignore[unused-import]
     CV,
     CY,
     CZ,
@@ -60,8 +60,8 @@ from braket.ir.jaqcd.instructions import (  # noqa: F401
     Y,
     Z,
 )
-from braket.ir.jaqcd.program_v1 import Program  # noqa: F401
-from braket.ir.jaqcd.results import (  # noqa: F401
+from braket.ir.jaqcd.program_v1 import Program  # ruff: ignore[unused-import]
+from braket.ir.jaqcd.results import (  # ruff: ignore[unused-import]
     AdjointGradient,
     Amplitude,
     DensityMatrix,

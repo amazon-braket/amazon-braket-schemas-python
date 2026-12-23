@@ -11,6 +11,6 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from braket.device_schema.iqm.iqm_device_capabilities_v1 import IqmDeviceCapabilities  # noqa: F401
-from braket.device_schema.iqm.iqm_device_parameters_v1 import IqmDeviceParameters  # noqa: F401
-from braket.device_schema.iqm.iqm_provider_properties_v1 import IqmProviderProperties  # noqa: F401
+from braket.device_schema.iqm.iqm_device_capabilities_v1 import IqmDeviceCapabilities  # ruff: ignore[unused-import]
+from braket.device_schema.iqm.iqm_device_parameters_v1 import IqmDeviceParameters  # ruff: ignore[unused-import]
+from braket.device_schema.iqm.iqm_provider_properties_v1 import IqmProviderProperties  # ruff: ignore[unused-import]
