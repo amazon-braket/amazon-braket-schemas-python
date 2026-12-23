@@ -1,4 +1,4 @@
-from braket.ir.gate_model_shared.results import (  # noqa: F401
+from braket.ir.gate_model_shared.results import (  # ruff: ignore[unused-import]
     AdjointGradient,
     Amplitude,
     DensityMatrix,

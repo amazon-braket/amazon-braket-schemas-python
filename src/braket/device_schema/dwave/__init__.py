@@ -11,29 +11,29 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from braket.device_schema.dwave.dwave_2000Q_device_level_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_2000Q_device_level_parameters_v1 import (  # ruff: ignore[unused-import]
     Dwave2000QDeviceLevelParameters,
 )
-from braket.device_schema.dwave.dwave_2000Q_device_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_2000Q_device_parameters_v1 import (  # ruff: ignore[unused-import]
     Dwave2000QDeviceParameters,
 )
-from braket.device_schema.dwave.dwave_advantage_device_level_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_advantage_device_level_parameters_v1 import (  # ruff: ignore[unused-import]
     DwaveAdvantageDeviceLevelParameters,
 )
-from braket.device_schema.dwave.dwave_advantage_device_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_advantage_device_parameters_v1 import (  # ruff: ignore[unused-import]
     DwaveAdvantageDeviceParameters,
 )
-from braket.device_schema.dwave.dwave_device_capabilities_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_device_capabilities_v1 import (  # ruff: ignore[unused-import]
     DwaveDeviceCapabilities,
 )
-from braket.device_schema.dwave.dwave_device_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_device_parameters_v1 import (  # ruff: ignore[unused-import]
     DwaveDeviceParameters,
 )
-from braket.device_schema.dwave.dwave_provider_level_parameters_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_provider_level_parameters_v1 import (  # ruff: ignore[unused-import]
     DwaveProviderLevelParameters,
     PostProcessingType,
     ResultFormat,
 )
-from braket.device_schema.dwave.dwave_provider_properties_v1 import (  # noqa: F401
+from braket.device_schema.dwave.dwave_provider_properties_v1 import (  # ruff: ignore[unused-import]
     DwaveProviderProperties,
 )

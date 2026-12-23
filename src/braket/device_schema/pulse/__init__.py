@@ -11,15 +11,15 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from braket.device_schema.pulse.frame_v1 import Frame  # noqa: F401
-from braket.device_schema.pulse.native_gate_calibrations_v1 import (  # noqa: F401
+from braket.device_schema.pulse.frame_v1 import Frame  # ruff: ignore[unused-import]
+from braket.device_schema.pulse.native_gate_calibrations_v1 import (  # ruff: ignore[unused-import]
     NativeGateCalibrations,
 )
-from braket.device_schema.pulse.port_v1 import Direction, Port  # noqa: F401
-from braket.device_schema.pulse.pulse_device_action_properties_v1 import (  # noqa: F401
+from braket.device_schema.pulse.port_v1 import Direction, Port  # ruff: ignore[unused-import]
+from braket.device_schema.pulse.pulse_device_action_properties_v1 import (  # ruff: ignore[unused-import]
     PulseDeviceActionProperties,
 )
-from braket.device_schema.pulse.pulse_function_v1 import (  # noqa: F401
+from braket.device_schema.pulse.pulse_function_v1 import (  # ruff: ignore[unused-import]
     PulseFunction,
     PulseFunctionArgument,
 )

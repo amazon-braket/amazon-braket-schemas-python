@@ -11,10 +11,10 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from braket.device_schema.ionq.ionq_device_capabilities_v1 import (  # noqa: F401
+from braket.device_schema.ionq.ionq_device_capabilities_v1 import (  # ruff: ignore[unused-import]
     IonqDeviceCapabilities,
 )
-from braket.device_schema.ionq.ionq_device_parameters_v1 import IonqDeviceParameters  # noqa: F401
-from braket.device_schema.ionq.ionq_provider_properties_v1 import (  # noqa: F401
+from braket.device_schema.ionq.ionq_device_parameters_v1 import IonqDeviceParameters  # ruff: ignore[unused-import]
+from braket.device_schema.ionq.ionq_provider_properties_v1 import (  # ruff: ignore[unused-import]
     IonqProviderProperties,
 )
