@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.33.4 (2026-12-23)
+
+### Bug Fixes and Other Changes
+
+ * anchor the single-character observable regex
+ * Formatting
+
 ## v1.33.3 (2026-12-21)
 
 ### Bug Fixes and Other Changes
