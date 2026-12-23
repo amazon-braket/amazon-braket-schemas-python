@@ -11,7 +11,7 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License.
 
-from braket.jobs_data.persisted_job_data_v1 import (  # noqa: F401
+from braket.jobs_data.persisted_job_data_v1 import (  # ruff: ignore[unused-import]
     PersistedJobData,
     PersistedJobDataFormat,
 )

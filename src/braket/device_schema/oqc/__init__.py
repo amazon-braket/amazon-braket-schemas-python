@@ -11,8 +11,8 @@
 # ANY KIND, either express or implied. See the License for the specific
 # language governing permissions and limitations under the License
 
-from braket.device_schema.oqc.oqc_device_capabilities_v1 import OqcDeviceCapabilities  # noqa: F401
-from braket.device_schema.oqc.oqc_device_parameters_v1 import OqcDeviceParameters  # noqa: F401
-from braket.device_schema.oqc.oqc_provider_properties_v1 import (  # noqa: F401
+from braket.device_schema.oqc.oqc_device_capabilities_v1 import OqcDeviceCapabilities  # ruff: ignore[unused-import]
+from braket.device_schema.oqc.oqc_device_parameters_v1 import OqcDeviceParameters  # ruff: ignore[unused-import]
+from braket.device_schema.oqc.oqc_provider_properties_v1 import (  # ruff: ignore[unused-import]
     OqcProviderProperties,
 )
